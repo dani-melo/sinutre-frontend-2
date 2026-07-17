@@ -14,3 +14,9 @@ export async function createMeal(
 ) {
   return api.post('/meals', meal);
 }
+
+export async function getMeals() {
+  const response = await api.get('/meals');
+
+  return response.data;
+}

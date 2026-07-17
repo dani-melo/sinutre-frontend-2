@@ -10,6 +10,7 @@ import { DashboardPage } from '@/pages/DashboardPage';
 import { ProtectedRoute } from './ProtectRoute';
 import { DietFoodPage } from '@/pages/DietFood';
 import { ProfilePage } from '@/pages/ProfilePage';
+import { MetricsPage } from '@/pages/MetricsPage';
 
 export function Router() {
   return (
@@ -32,6 +33,11 @@ export function Router() {
             path="/foods"
             element={<DietFoodPage />}
         
+          />
+
+          <Route
+            path="/stats"
+            element={<MetricsPage />}
           />
 
         </Route>
