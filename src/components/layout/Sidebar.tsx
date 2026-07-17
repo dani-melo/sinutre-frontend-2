@@ -2,6 +2,9 @@
 import { NAV_ITEMS } from '@/constants/navigation';
 import { SidebarBrand } from './SidebarBrand';
 import { SidebarItem } from './SidebarItem';
+import { useNavigate } from 'react-router-dom';
+import { SignOut } from '@phosphor-icons/react';
+import { useAuth } from '@/context/AuthContext';
 
 interface SidebarProps {
   drawerId: string;
@@ -10,6 +13,9 @@ interface SidebarProps {
 export function Sidebar({ drawerId }: SidebarProps) {
  // const [activeId, setActiveId] = useState<string>('home');
   const expanded = true;
+  
+  const navigate = useNavigate();
+  const { logout } = useAuth();
 
   return (
     <aside className="drawer-side z-50">
@@ -35,6 +41,21 @@ export function Sidebar({ drawerId }: SidebarProps) {
             />
           ))}
         </ul>
+
+          <button
+            onClick={() => {
+              logout();
+              navigate('/login');
+            }}
+            className="flex items-center gap-4 px-4 h-12 w-full"
+          >
+            <SignOut size={22} />
+
+            {expanded && (
+              <span>Sair</span>
+            )}
+          </button>
+
       </div>
     </aside>
   );

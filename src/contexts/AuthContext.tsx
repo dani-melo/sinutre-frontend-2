@@ -31,6 +31,7 @@ export function AuthProvider({
     useState(true);
 
   async function refreshUser() {
+
     try {
       const response = await api.get(
         '/auth/me',
