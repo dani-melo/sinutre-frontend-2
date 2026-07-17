@@ -26,7 +26,7 @@ export function Header({ drawerId, userName, avatarUrl }: HeaderProps) {
       </div>
 
       <h1 className="text-base lg:text-4xl font-bold tracking-tight">
-        Bem vindo, {userName}!
+        Bem vinda, {userName}!
       </h1>
     </header>
   );

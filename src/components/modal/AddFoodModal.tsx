@@ -1,14 +1,17 @@
-import { useState } from 'react';
-import { createFood } from '@/services/foodService';
+import { useState, useEffect } from 'react';
+import { createFood, updateFood } from '@/services/foodService';
+import type { Food } from '@/types/food';
 
 interface AddFoodModalProps {
   modalId: string;
   onCreated: () => Promise<void> | void;
+  foodToEdit?: Food | null;
 }
 
 export function AddFoodModal({
   modalId,
   onCreated,
+  foodToEdit,
 }: AddFoodModalProps) {
   const [name, setName] = useState('');
 
@@ -26,23 +29,46 @@ export function AddFoodModal({
 
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+  if (foodToEdit) {
+    setName(foodToEdit.name);
+    setCaloriesPer100g(String(foodToEdit.caloriesPer100g));
+    setCarbsPer100g(String(foodToEdit.carbsPer100g));
+    setProteinPer100g(String(foodToEdit.proteinPer100g));
+    setFatPer100g(String(foodToEdit.fatPer100g));
+  }
+}, [foodToEdit]);
+
+
+function clearForm() {
+  setName('');
+  setCaloriesPer100g('');
+  setCarbsPer100g('');
+  setProteinPer100g('');
+  setFatPer100g('');
+}
+
   async function handleSave() {
     try {
       setLoading(true);
 
-      await createFood({
-        name,
-        caloriesPer100g: Number(caloriesPer100g),
-        carbsPer100g: Number(carbsPer100g),
-        proteinPer100g: Number(proteinPer100g),
-        fatPer100g: Number(fatPer100g),
-      });
+      const foodData = {
+              name,
+              caloriesPer100g: Number(caloriesPer100g),
+              carbsPer100g: Number(carbsPer100g),
+              proteinPer100g: Number(proteinPer100g),
+              fatPer100g: Number(fatPer100g),
+            };
+            if (foodToEdit) {
+              await updateFood(
+                foodToEdit.id,
+                foodData,
+              );
+            } else {
+              await createFood(foodData);
+            }
 
-      setName('');
-      setCaloriesPer100g('');
-      setCarbsPer100g('');
-      setProteinPer100g('');
-      setFatPer100g('');
+      clearForm();
 
       await onCreated();
 
@@ -60,7 +86,7 @@ export function AddFoodModal({
     <dialog id={modalId} className="modal">
       <div className="modal-box">
         <h3 className="font-bold text-lg">
-          Novo alimento
+          Editar alimento
         </h3>
 
         <div className="space-y-3 mt-4">
@@ -116,7 +142,19 @@ export function AddFoodModal({
 
         <div className="modal-action">
           <form method="dialog">
-            <button className="btn">
+            <button
+              className="btn"
+              type="button"
+              onClick={() => {
+                clearForm();
+
+                (
+                  document.getElementById(
+                    modalId,
+                  ) as HTMLDialogElement
+                )?.close();
+              }}
+            >
               Cancelar
             </button>
           </form>
