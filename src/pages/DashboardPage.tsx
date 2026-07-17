@@ -10,6 +10,7 @@ import { AddMealModal } from '@/components/modal/AddMealModal';
 import { useAuth } from '@/context/AuthContext';
 import { Meal } from '@/types/mealSummary';
 import { api } from '@/lib/api';
+import { getProfile } from '@/services/profileService';
 
 import {
   //MACRO_SUMMARY,
@@ -39,6 +40,15 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
 
   const [meals, setMeals] = useState<Meal[]>([]);
   const [loading, setLoading] = useState(true);
+  const [caloriesGoal, setCaloriesGoal] = useState(0);
+
+  async function loadProfile() {
+    const data = await getProfile();
+
+    setCaloriesGoal(
+      data.healthData?.targetDietDaily ?? 0,
+    );
+  }
 
   async function loadMeals() {
     try {
@@ -51,6 +61,7 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
 
   useEffect(() => {
     loadMeals();
+    loadProfile();
   }, []);
 
   const mealsSummary = useMemo(() => {
@@ -108,7 +119,7 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
         fats: 0,
         calories: 0,
 
-        caloriesGoal: 1000, //ainda não veio do banco de dados
+        caloriesGoal, //ainda não veio do banco de dados
       },
     );
   }, [meals]);
