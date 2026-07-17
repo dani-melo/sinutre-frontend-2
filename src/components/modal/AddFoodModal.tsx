@@ -50,6 +50,62 @@ function clearForm() {
 
   async function handleSave() {
     try {
+
+                // Validação do nome
+          if (!name.trim()) {
+            alert('O nome do alimento é obrigatório.');
+            return;
+          }
+
+          if (name.trim().length < 2) {
+            alert('O nome deve ter pelo menos 2 caracteres.');
+            return;
+          }
+
+          // Validação das calorias
+          if (!caloriesPer100g) {
+            alert('Informe as calorias.');
+            return;
+          }
+
+          if (Number(caloriesPer100g) <= 0) {
+            alert('As calorias devem ser maiores que zero.');
+            return;
+          }
+
+          // Validação dos carboidratos
+          if (!carbsPer100g) {
+            alert('Informe os carboidratos.');
+            return;
+          }
+
+          if (Number(carbsPer100g) < 0) {
+            alert('Os carboidratos não podem ser negativos.');
+            return;
+          }
+
+          // Validação das proteínas
+          if (!proteinPer100g) {
+            alert('Informe as proteínas.');
+            return;
+          }
+
+          if (Number(proteinPer100g) < 0) {
+            alert('As proteínas não podem ser negativas.');
+            return;
+          }
+
+          // Validação das gorduras
+          if (!fatPer100g) {
+            alert('Informe as gorduras.');
+            return;
+          }
+
+          if (Number(fatPer100g) < 0) {
+            alert('As gorduras não podem ser negativas.');
+            return;
+          }
+
       setLoading(true);
 
       const foodData = {

@@ -5,6 +5,7 @@ import {
   ChartLineUp,
   Gear,
   House,
+  User,
 } from '@phosphor-icons/react';
 
 export interface NavItem {
@@ -16,6 +17,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'home', label: 'Início', Icon: House, to: "/" },
+  { id: 'profile', label: 'Perfil', Icon: User, to: "/profile" },
   { id: 'diet', label: 'Dieta', Icon: AppleLogo, to: "/foods" },
   // { id: 'activities', label: 'Atividades', Icon: Barbell, to: "/" },
   { id: 'progress', label: 'Progresso', Icon: ChartLineUp, to: "/stats" },
