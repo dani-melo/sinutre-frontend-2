@@ -3,6 +3,7 @@ import { getProfile } from '@/services/profileService';
 
 export function ImcCard() {
   const [imc, setImc] = useState<number | null>(null);
+  const [classification, setClassification] = useState('');
 
   useEffect(() => {
     async function loadProfile() {
@@ -13,7 +14,19 @@ export function ImcCard() {
 
       const result = weight / (height * height);
 
-      setImc(Number(result.toFixed(2)));
+      const value = Number(result.toFixed(2));
+
+      setImc(value);
+
+      if (value < 18.5) {
+        setClassification('Abaixo do peso');
+      } else if (value < 25) {
+        setClassification('Peso normal');
+      } else if (value < 30) {
+        setClassification('Sobrepeso');
+      } else {
+        setClassification('Obesidade');
+      }
     }
 
     loadProfile();
@@ -25,10 +38,16 @@ export function ImcCard() {
         IMC
       </h2>
 
-      {imc ? (
-        <p className="text-3xl font-bold mt-4">
-          {imc}
-        </p>
+      {imc !== null ? (
+        <>
+          <p className="text-3xl font-bold mt-4">
+            {imc}
+          </p>
+
+          <p className="mt-2">
+            Faixa: {classification}
+          </p>
+        </>
       ) : (
         <p>
           Calculando...
