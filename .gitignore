@@ -6,7 +6,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-package-lock.json
 
 # Dependencies
 node_modules
@@ -32,6 +31,8 @@ build
 
 # Environment
 .env
-.env.local
-.env.*.local
-.env.example
+.env.*
+!.env.example
+
+# TypeScript cache
+*.tsbuildinfo
