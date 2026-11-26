@@ -1,13 +1,21 @@
-export type MealCategory = 'breakfast' | 'lunch' | 'snack' | 'dinner' ;
 
+export type MealCategory =
+  | 'breakfast'
+  | 'lunch'
+  | 'snack'
+  | 'dinner';
 
 export interface MealItem {
-  id: number;
-  grams: number;
-
+  mealId: number;
   foodId: number;
+  foodG: number;
 
-  food?: {
+  calories: number;
+  carbs: number;
+  protein: number;
+  fat: number;
+
+  food: {
     id: number;
     name: string;
     caloriesPer100g: number;
@@ -19,7 +27,7 @@ export interface MealItem {
 
 export interface Meal {
   id: number;
-  name: string;
+  name: string | null;
   type: MealCategory;
 
   createdAt: string;
