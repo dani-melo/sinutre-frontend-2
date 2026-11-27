@@ -45,7 +45,7 @@ export function Sidebar({ drawerId }: SidebarProps) {
           <button
             onClick={() => {
               logout();
-              navigate('/login');
+              navigate('/login', { replace: true });
             }}
             className="flex items-center gap-4 px-4 h-12 w-full"
           >
