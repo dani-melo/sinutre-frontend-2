@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Plus } from '@phosphor-icons/react';
+import { isAxiosError } from 'axios';
 
 import { SimpleHeader } from '@/components/layout/SimpleHeader';
 import { AddFoodModal } from '@/components/modal/AddFoodModal';
+import { ConfirmDeleteModal } from '@/components/modal/ConfirmDeleteModal';
 
 import { getFoods, deleteFood } from '@/services/foodService';
 import type { Food } from '@/types/food';
-import { ConfirmDeleteModal } from '@/components/modal/ConfirmDeleteModal';
-
-
 
 const MODAL_ID = 'create-food-modal';
 const DELETE_MODAL_ID = 'delete-food-modal';
@@ -18,12 +17,17 @@ export function DietFoodPage() {
   const [loading, setLoading] = useState(true);
   const [foodToEdit, setFoodToEdit] = useState<Food | null>(null);
   const [foodToDelete, setFoodToDelete] = useState<Food | null>(null);
- 
+
+  const [error, setError] = useState('');
+  const [deleting, setDeleting] = useState(false);
 
   async function loadFoods() {
     try {
       const data = await getFoods();
       setFoods(data);
+    } catch (error) {
+      console.error(error);
+      setError('Não foi possível carregar os alimentos.');
     } finally {
       setLoading(false);
     }
@@ -34,15 +38,30 @@ export function DietFoodPage() {
   }, []);
 
   async function handleDelete() {
-  
-  if (!foodToDelete) return;
+    if (!foodToDelete || deleting) return;
 
-  await deleteFood(foodToDelete.id);
+    setError('');
+    setDeleting(true);
 
-  setFoodToDelete(null);
+    try {
+      await deleteFood(foodToDelete.id);
 
-  await loadFoods();
-}
+      setFoodToDelete(null);
+
+      await loadFoods();
+    } catch (error) {
+      if (isAxiosError(error)) {
+        setError(
+          error.response?.data?.message ||
+          'Não foi possível excluir o alimento.',
+        );
+      } else {
+        setError('Não foi possível excluir o alimento.');
+      }
+    } finally {
+      setDeleting(false);
+    }
+  }
 
   return (
     <div className="w-full max-w-[1200px] mx-auto">
@@ -50,6 +69,23 @@ export function DietFoodPage() {
         title="Dieta"
         subtitle="Gerencie seus alimentos"
       />
+
+      {error && (
+          <div
+            role="alert"
+            className="alert alert-error mt-4 flex items-center justify-between gap-4"
+          >
+            <span className="flex-1">{error}</span>
+
+            <button
+              type="button"
+              className="btn btn-sm btn-ghost shrink-0"
+              onClick={() => setError('')}
+            >
+              Fechar
+            </button>
+          </div>
+      )}
 
       {loading ? (
         <p>Carregando...</p>
@@ -83,39 +119,40 @@ export function DietFoodPage() {
                   </span>
                 </div>
 
-                <div className="card-actions justify-end mt-4"> 
-                      <button
-                        className="btn btn-warning btn-sm"
-                        onClick={() => {
-                          console.log("Selecionado:", food);
-                          setFoodToEdit(food);
+                <div className="card-actions justify-end mt-4">
+                  <button
+                    className="btn btn-warning btn-sm"
+                    onClick={() => {
+                      setError('');
+                      setFoodToEdit(food);
 
-                          (
-                            document.getElementById(
-                              MODAL_ID,
-                            ) as HTMLDialogElement
-                          )?.showModal();
-                        }}
-                      >
-                        Editar
-                      </button>
-                      <button
-                        className="btn btn-error btn-sm"
-                        onClick={() => {
-                          setFoodToDelete(food);
+                      (
+                        document.getElementById(
+                          MODAL_ID,
+                        ) as HTMLDialogElement
+                      )?.showModal();
+                    }}
+                  >
+                    Editar
+                  </button>
 
-                          (
-                            document.getElementById(
-                              DELETE_MODAL_ID,
-                            ) as HTMLDialogElement
-                          )?.showModal();
-                        }}
-                      >
-                        Excluir
-                      </button>
+                  <button
+                    className="btn btn-error btn-sm"
+                    disabled={deleting}
+                    onClick={() => {
+                      setError('');
+                      setFoodToDelete(food);
 
-                    </div> 
-
+                      (
+                        document.getElementById(
+                          DELETE_MODAL_ID,
+                        ) as HTMLDialogElement
+                      )?.showModal();
+                    }}
+                  >
+                    Excluir
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -124,16 +161,16 @@ export function DietFoodPage() {
 
       <button
         className="btn btn-primary btn-circle btn-lg fixed bottom-6 right-6 shadow-lg z-50"
-        onClick={() =>
-        {  
+        onClick={() => {
+          setError('');
           setFoodToEdit(null);
+
           (
             document.getElementById(
               MODAL_ID,
             ) as HTMLDialogElement
-          )?.showModal()
-        }
-      }
+          )?.showModal();
+        }}
       >
         <Plus size={24} weight="bold" />
       </button>
@@ -143,6 +180,7 @@ export function DietFoodPage() {
         onCreated={loadFoods}
         foodToEdit={foodToEdit}
       />
+
       <ConfirmDeleteModal
         modalId={DELETE_MODAL_ID}
         title="Excluir alimento"

@@ -1,13 +1,18 @@
-import type { Meal } from "@/types/mealSummary";
+
+import type { Meal } from '@/types/mealSummary';
 import { MealsTableRow } from './MealsTableRow';
 
 interface MealsTableProps {
   meals: Meal[];
-  onActionClick?: (meal: Meal) => void;
+  onEdit?: (meal: Meal) => void;
+  onDelete?: (meal: Meal) => void;
 }
 
-export function MealsTable({ meals, onActionClick }: MealsTableProps) {
-  
+export function MealsTable({
+  meals,
+  onEdit,
+  onDelete,
+}: MealsTableProps) {
   return (
     <section className="card bg-base-100 shadow-sm w-full hidden lg:block">
       <div className="overflow-x-auto">
@@ -19,15 +24,17 @@ export function MealsTable({ meals, onActionClick }: MealsTableProps) {
               <th>Data</th>
               <th>Categoria</th>
               <th>Total de Calorias</th>
-              <th className="text-center">Ação</th>
+              <th className="text-center">Ações</th>
             </tr>
           </thead>
+
           <tbody>
-            {meals.map(meal => (
+            {meals.map((meal) => (
               <MealsTableRow
                 key={meal.id}
                 meal={meal}
-                onActionClick={onActionClick}
+                onEdit={onEdit}
+                onDelete={onDelete}
               />
             ))}
           </tbody>

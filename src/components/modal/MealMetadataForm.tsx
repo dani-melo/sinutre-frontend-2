@@ -1,69 +1,91 @@
+
 import { MEAL_CATEGORIES } from '@/constants/mealCategories';
 import { FormField } from '../forms/FormField';
+import type { MealState } from '@/types/meal';
 
-import { MealState } from '@/types/meal';
-
-interface MealMetadataProp{
+interface MealMetadataProp {
   meal: MealState;
   setMeal: React.Dispatch<React.SetStateAction<MealState>>;
+  isEditing?: boolean;
 }
 
-
-export function MealMetadataForm( {meal, setMeal} : MealMetadataProp) {
+export function MealMetadataForm({
+  meal,
+  setMeal,
+  isEditing = false,
+}: MealMetadataProp) {
   return (
     <section className="grid lg:grid-cols-3 gap-4 mb-8">
-      <FormField label="Descrição" htmlFor="meal-description" className="lg:col-span-1">
+
+      <FormField
+        label="Descrição"
+        htmlFor="meal-description"
+        className="lg:col-span-1"
+      >
         <input
           id="meal-description"
           type="text"
           placeholder="Ex: almoço pós treino"
           className="input input-bordered w-full"
+          value={meal.description}
           onChange={(e) =>
-                setMeal({
-                  ...meal,
-                  description: e.target.value,
-                })
-              }
+            setMeal({
+              ...meal,
+              description: e.target.value,
+            })
+          }
         />
       </FormField>
 
-      <FormField label="Categoria" htmlFor="meal-category">
+      <FormField
+        label="Categoria"
+        htmlFor="meal-category"
+      >
         <select
           id="meal-category"
           className="select select-bordered w-full"
-          defaultValue={meal.type}
-          disabled={true}
+          value={meal.type}
+          disabled={!isEditing}
           onChange={(e) =>
-                setMeal({
-                  ...meal,
-                  type: e.target.value,
-                })
-              }
+            setMeal({
+              ...meal,
+              type: e.target.value,
+            })
+          }
         >
           <option disabled value="">
             Selecione categoria
           </option>
-          {MEAL_CATEGORIES.map(category => (
-            <option key={category.id} value={category.id}>
+
+          {MEAL_CATEGORIES.map((category) => (
+            <option
+              key={category.id}
+              value={category.id}
+            >
               {category.label}
             </option>
           ))}
         </select>
       </FormField>
 
-      <FormField label="Data e horário" htmlFor="meal-datetime">
+      <FormField
+        label="Data e horário"
+        htmlFor="meal-datetime"
+      >
         <input
           id="meal-datetime"
           type="datetime-local"
           className="input input-bordered w-full"
+          value={meal.eatTime}
           onChange={(e) =>
-                setMeal({
-                  ...meal,
-                  eatTime: e.target.value,
-                })
-              }
+            setMeal({
+              ...meal,
+              eatTime: e.target.value,
+            })
+          }
         />
       </FormField>
+
     </section>
   );
 }

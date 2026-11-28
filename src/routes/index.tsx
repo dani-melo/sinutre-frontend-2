@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter,
   Routes,
@@ -5,16 +6,21 @@ import {
 } from 'react-router-dom';
 
 import { AppLayout } from '@/layouts/AppLayout';
+
 import { LoginPage } from '@/pages/LoginPage';
 import { DashboardPage } from '@/pages/DashboardPage';
-import { ProtectedRoute } from './ProtectRoute';
 import { DietFoodPage } from '@/pages/DietFood';
 import { ProfilePage } from '@/pages/ProfilePage';
 import { MetricsPage } from '@/pages/MetricsPage';
+import { MealHistoryPage } from '@/pages/MealHistoryPage';
+import { SettingsPage } from '@/pages/SettingsPage';
+
+import { ProtectedRoute } from './ProtectRoute';
 
 export function Router() {
   return (
     <BrowserRouter>
+
       <Routes>
 
         <Route
@@ -29,28 +35,7 @@ export function Router() {
             </ProtectedRoute>
           }
         >
-          <Route
-            path="/foods"
-            element={<DietFoodPage />}
-        
-          />
 
-          <Route
-            path="/stats"
-            element={<MetricsPage />}
-          />
-
-        </Route>
-
-       
-
-        <Route
-          element={
-            <ProtectedRoute>
-              <AppLayout />
-            </ProtectedRoute>
-          }
-        >
           <Route
             path="/"
             element={
@@ -63,10 +48,30 @@ export function Router() {
             element={<ProfilePage />}
           />
 
+          <Route
+            path="/foods"
+            element={<DietFoodPage />}
+          />
+
+          <Route
+            path="/stats"
+            element={<MetricsPage />}
+          />
+
+          <Route
+            path="/meals"
+            element={<MealHistoryPage />}
+          />
+
+          <Route
+            path="/settings"
+            element={<SettingsPage />}
+          />
+
         </Route>
 
-
       </Routes>
+
     </BrowserRouter>
   );
 }
