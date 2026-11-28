@@ -1,44 +1,111 @@
+
+/* SiNutre 2.0 - Tema claro */
+
 @plugin 'daisyui/theme' {
   name: 'sinutre';
   default: true;
   prefersdark: false;
   color-scheme: light;
 
-  --color-base-100: oklch(100% 0 0);
-  --color-base-200: oklch(96% 0.005 240);
-  --color-base-300: oklch(92% 0.01 240);
-  --color-base-content: oklch(20% 0.02 240);
+  /* Cores de fundo e texto */
+  --color-base-100: #FFFFFF;
+  --color-base-200: #F0FDF4;
+  --color-base-300: #DDEBE3;
+  --color-base-content: #1F2937;
 
-  /* Azul principal */
-  --color-primary: oklch(52% 0.17 250);
-  --color-primary-content: oklch(98% 0.01 250);
+  /* Verde-esmeralda principal */
+  --color-primary: #047857;
+  --color-primary-content: #FFFFFF;
 
-  /* Azul secundário */
-  --color-secondary: oklch(60% 0.14 240);
-  --color-secondary-content: oklch(98% 0.01 240);
+  /* Verde secundário */
+  --color-secondary: #059669;
+  --color-secondary-content: #FFFFFF;
 
-  /* Azul de destaque */
-  --color-accent: oklch(68% 0.16 230);
-  --color-accent-content: oklch(20% 0.03 230);
+  /* Cor de destaque */
+  --color-accent: #D1FAE5;
+  --color-accent-content: #065F46;
 
   /* Tons neutros */
-  --color-neutral: oklch(30% 0.04 250);
-  --color-neutral-content: oklch(96% 0.01 250);
+  --color-neutral: #1F2937;
+  --color-neutral-content: #F9FAFB;
 
   /* Informações */
-  --color-info: oklch(70% 0.15 220);
-  --color-info-content: oklch(98% 0.01 220);
+  --color-info: #0E7490;
+  --color-info-content: #FFFFFF;
 
-  /* Mantém verde para indicar sucesso */
-  --color-success: oklch(65% 0.2 145);
-  --color-success-content: oklch(98% 0.01 145);
+  /* Sucesso */
+  --color-success: #15803D;
+  --color-success-content: #FFFFFF;
 
-  --color-warning: oklch(80% 0.18 80);
-  --color-warning-content: oklch(20% 0.04 80);
+  /* Avisos e edição */
+  --color-warning: #FBBF24;
+  --color-warning-content: #422006;
 
-  --color-error: oklch(60% 0.22 25);
-  --color-error-content: oklch(98% 0.01 25);
+  /* Erros e exclusão */
+  --color-error: #DC2626;
+  --color-error-content: #FFFFFF;
 
+  /* Configurações dos componentes */
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.5rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+
+/* SiNutre 2.0 - Tema escuro */
+
+@plugin 'daisyui/theme' {
+  name: 'sinutre-dark';
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+
+  /* Cores de fundo e texto */
+  --color-base-100: #192923;
+  --color-base-200: #101B17;
+  --color-base-300: #30483D;
+  --color-base-content: #F1F5F3;
+
+  /* Verde-esmeralda principal */
+  --color-primary: #34D399;
+  --color-primary-content: #052E16;
+
+  /* Verde secundário */
+  --color-secondary: #10B981;
+  --color-secondary-content: #052E16;
+
+  /* Cor de destaque */
+  --color-accent: #6EE7B7;
+  --color-accent-content: #064E3B;
+
+  /* Tons neutros */
+  --color-neutral: #334155;
+  --color-neutral-content: #F1F5F9;
+
+  /* Informações */
+  --color-info: #67E8F9;
+  --color-info-content: #083344;
+
+  /* Sucesso */
+  --color-success: #4ADE80;
+  --color-success-content: #052E16;
+
+  /* Avisos e edição */
+  --color-warning: #FBBF24;
+  --color-warning-content: #422006;
+
+  /* Erros e exclusão */
+  --color-error: #F87171;
+  --color-error-content: #450A0A;
+
+  /* Configurações dos componentes */
   --radius-selector: 1rem;
   --radius-field: 0.5rem;
   --radius-box: 0.5rem;

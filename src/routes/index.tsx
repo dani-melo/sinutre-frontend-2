@@ -13,6 +13,7 @@ import { DietFoodPage } from '@/pages/DietFood';
 import { ProfilePage } from '@/pages/ProfilePage';
 import { MetricsPage } from '@/pages/MetricsPage';
 import { MealHistoryPage } from '@/pages/MealHistoryPage';
+import { SettingsPage } from '@/pages/SettingsPage';
 
 import { ProtectedRoute } from './ProtectRoute';
 
@@ -60,6 +61,11 @@ export function Router() {
           <Route
             path="/meals"
             element={<MealHistoryPage />}
+          />
+
+          <Route
+            path="/settings"
+            element={<SettingsPage />}
           />
 
         </Route>
